@@ -14,12 +14,17 @@ class NullBeatProviderTest : ModuleHost {
     private val recording = """{"id":"123:456","title":"A & B","artist":"Zoë","duration":125,"isrc":"USABC2400001"}"""
     private val requests = mutableListOf<String>()
     private val responses = ArrayDeque<HttpResponse>()
-    private val module = BridgedModule.open(ModuleSide(), "music.nullbeat.mochy.NullBeatProvider").also {
-        it.attach(this)
-        it.onFields(mapOf("manifest" to "$root/manifest.json"))
+    override val storage = object : ModuleStorage {
+        private val data = mutableMapOf<String, String>()
+        override fun get(key: String) = data[key]
+        override fun set(key: String, value: String?) {
+            if (value == null) data.remove(key) else data[key] = value
+        }
     }
 
-    override val storage: ModuleStorage get() = error("No storage expected")
+    private fun open() = BridgedModule.open(ModuleSide(), "music.nullbeat.mochy.NullBeatProvider").also { it.attach(this) }
+    private val module = open().also { it.onFields(mapOf("manifest" to "$root/manifest.json")) }
+
     override val folder get() = File(".")
     override fun log(message: String) = error("No logging expected")
     override fun http(request: HttpRequest): HttpResponse {
@@ -52,6 +57,20 @@ class NullBeatProviderTest : ModuleHost {
         assertEquals("$root/search?q=A%20%26%20B%20Zo%C3%AB&limit=10", requests[1])
         assertEquals("123:456", stream.matched.id)
         assertEquals(StreamFormat.Hls, stream.format)
+    }
+
+    @Test fun sandboxReattachRestoresConfigurationUnlessCleared() = runBlocking {
+        // Mochy reattaches the host without replaying onFields after restarting its sandbox.
+        val reopened = open()
+        reply("""{"tracks":[{"id":"test","title":"Aarzu","artist":"Noor, KHAN, Madhurxo","duration":188}]}""")
+        reply("""{"url":"https://cdn.example/song.flac","format":"flac"}""")
+        val track = TrackQuery("Aarzu", listOf("Noor", "Khan", "Madhurxo"), durationMs = 188000L)
+        assertTrue(reopened.resolve(track, emptyMap()) is ResolveResult.Found)
+        assertEquals("$root/stream/test", requests.last())
+
+        reopened.onFields(mapOf("manifest" to ""))
+        assertTrue(open().resolve(track, emptyMap()) is ResolveResult.Unavailable)
+        assertEquals(2, requests.size)
     }
 
     @Test fun ignoresUnrelatedResults() = runBlocking {

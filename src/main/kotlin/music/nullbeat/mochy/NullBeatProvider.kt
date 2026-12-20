@@ -11,7 +11,7 @@ private val manifest = Regex("${Regex.escape(ORIGIN)}/[A-Za-z0-9_-]+/manifest\\.
 
 class NullBeatProvider : SourceModule, ModuleFields {
     override val info = ModuleInfo(
-        id = "nullbeat.source", name = "NullBeat", version = "1.0.1",
+        id = "nullbeat.source", name = "NullBeat", version = "1.0.2",
         description = "Audio from NullBeat via TorBox. Set your manifest URL in Options.",
     )
     override val fields = listOf(ModuleField(
@@ -21,14 +21,14 @@ class NullBeatProvider : SourceModule, ModuleFields {
     ))
 
     private lateinit var host: ModuleHost
-    @Volatile private var base: String? = null
 
     override fun attach(host: ModuleHost) {
         this.host = host
     }
 
     override fun onFields(values: Map<String, String>) {
-        base = values["manifest"]?.trim()?.takeIf(manifest::matches)?.removeSuffix("/manifest.json")
+        // On sandbox restart Mochy reattaches the host without replaying the settings.
+        host.storage.set("manifest", values["manifest"]?.trim()?.takeIf(manifest::matches))
     }
 
     override suspend fun diagnose(track: TrackQuery, picks: Map<String, String>, report: (DiagnosticStep) -> Unit): ResolveResult {
@@ -43,8 +43,9 @@ class NullBeatProvider : SourceModule, ModuleFields {
     }
 
     override suspend fun resolve(track: TrackQuery, picks: Map<String, String>): ResolveResult {
-        val root = base ?: return ResolveResult.Unavailable("Set your NullBeat manifest URL in Options.")
         return try {
+            val root = host.storage.get("manifest")?.takeIf(manifest::matches)?.removeSuffix("/manifest.json")
+                ?: return ResolveResult.Unavailable("Set your NullBeat manifest URL in Options.")
             val match = find(root, track) ?: return ResolveResult.NotFound("No matching NullBeat recording.")
             val song = match.track
             // NullBeat uses a colon between the two IDs of an Atmos/stereo pair.
