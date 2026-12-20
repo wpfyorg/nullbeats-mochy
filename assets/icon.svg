@@ -1,4 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#c026d3"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="26" font-weight="600" fill="#ffffff">NM</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#000"/>
+  <g transform="translate(9 14) scale(2)" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-6.128 1.625a2.25 2.25 0 01-2.87-2.163V6.25m-1.5-3L9 9m10.5-3v4.5M9 9v11.25"/>
+  </g>
+  <g transform="translate(7 2) rotate(-18 20 16)">
+    <path d="M6,23 C8,10 17,4 28,7 C31,8 34,11 35,14 C31,11 26,11 23,14 C21,16 20,19 20,23 Z" fill="#e52b20" stroke="#991b1b" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M4,23 C4,20.5 6.2,19 9,19 L21,19 C23.8,19 26,20.5 26,23 C26,25.5 23.8,27 21,27 L9,27 C6.2,27 4,25.5 4,23 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+    <circle cx="35" cy="14" r="3.6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.8"/>
+  </g>
 </svg>

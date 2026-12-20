@@ -1,0 +1,17 @@
+nullbeat.thevolecitor.qzz.io
+api.torbox.app
+nexus-078.indi.tb-cdn.pw
+nexus-087.enam.tb-cdn.io
+nexus-090.cnam.tb-cdn.io
+nexus-115.japn.tb-cdn.pw
+nexus-191.snam.tb-cdn.io
+nexus-268.latm.tb-cdn.cx
+nexus-330.ceur.tb-cdn.st
+nexus-375.neur.tb-cdn.st
+nexus-383.nord.tb-cdn.st
+nexus-390.apac.tb-cdn.pw
+nexus-411.ecan.tb-cdn.io
+nexus.erth.tb-cdn.earth
+nexus.hare.tb-cdn.earth
+store-068.weur.tb-cdn.st
+wormhole-004.wnam.tb-cdn.io

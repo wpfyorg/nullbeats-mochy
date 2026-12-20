@@ -1,0 +1,30 @@
+{
+  "id": "nullbeat.pack",
+  "name": "NullBeat",
+  "version": "1.0.1",
+  "versionCode": 2,
+  "icon": "assets/icon.png",
+  "description": "Play tracks from your Mochy catalog using a personal NullBeat manifest.",
+  "providers": [
+    {
+      "id": "nullbeat.source",
+      "name": "NullBeat",
+      "description": "Audio from NullBeat via TorBox. Set your manifest URL in Options.",
+      "capabilities": [
+        "audio"
+      ],
+      "entryClass": "music.nullbeat.mochy.NullBeatProvider",
+      "icon": "assets/icon.png",
+      "websiteUrl": "https://nullbeat.thevolecitor.qzz.io/",
+      "fields": [
+        {
+          "id": "manifest",
+          "label": "NullBeat manifest URL",
+          "kind": "Text",
+          "hint": "https://nullbeat.thevolecitor.qzz.io/…/manifest.json",
+          "description": "Paste the link from Install Addon. It contains your TorBox key. Keep it private."
+        }
+      ]
+    }
+  ]
+}
